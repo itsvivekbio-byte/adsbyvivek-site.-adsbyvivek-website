@@ -386,9 +386,11 @@
 .plan li{display:flex;gap:10px;font-size:14.5px;line-height:1.45}
 .plan li svg{flex:none;width:17px;height:17px;margin-top:2px;color:var(--teal)}
 .plan.pop{position:relative;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(150deg,#FF8A4C,#FF4D00,#FFB38A) border-box;border:2px solid transparent;box-shadow:0 30px 60px -30px rgba(255,77,0,.55)}
-.plan .tag{position:absolute;top:-13px;left:26px;font-size:12px;font-weight:700;background:var(--orange);color:#fff;padding:5px 12px;border-radius:999px;box-shadow:0 8px 16px -8px rgba(255,77,0,.8)}
+.plan.spot{overflow:visible}
+.plan .tag{position:absolute;z-index:2;top:-13px;left:26px;font-size:12px;font-weight:700;background:var(--orange);color:#fff;padding:5px 12px;border-radius:999px;box-shadow:0 8px 16px -8px rgba(255,77,0,.8)}
 .pcta{display:grid;grid-template-columns:1fr auto;gap:8px}
 .pcta .btn{height:46px;padding:0 16px;font-size:14px}
+.buyline{font-size:13px;font-weight:700;color:var(--teal);margin:-14px 0 12px}
 .extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
 .extras div{border-radius:20px;padding:18px 22px}
 .extras b{display:block;font-weight:700;margin-bottom:2px;font-size:15.5px}
@@ -399,21 +401,22 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>Simple monthly pricing</h2>
-      <p class="lead">A flat monthly management fee. Your ad budget is separate and paid by you directly to Meta. Every plan starts with a free consultation.</p>
+      <p class="lead">A flat monthly management fee. Your ad budget is separate and paid by you directly to Meta. Start Starter online, or talk to me about Growth and Scale.</p>
     </div>
     <div class="terms glass">
-      <span class="tl">Engagement length</span>
+      <span class="tl">Growth and Scale term</span>
       <div class="tp"><b>3 months</b><span>Minimum</span></div>
       <div class="tp"><b>6 months</b><span>Recommended</span></div>
       <div class="tp"><b>12 months</b><span>Long term</span></div>
-      <span class="tn">Prices are per month, whichever term you choose.</span>
+      <span class="tn">Starter is month to month. Prices are always per month.</span>
     </div>
     <div class="plans">
       <div class="plan card">
         <h3>Starter</h3><p class="for">For local businesses trying Meta ads for the first time</p>
         <div class="amt num">₹2,499<small>/month</small></div><p class="plus">Plus ad budget, from ₹300 a day</p>
-        <ul><li><svg><use href="#ck"/></svg>1 campaign, leads or traffic</li><li><svg><use href="#ck"/></svg>2 static ad creatives a month</li><li><svg><use href="#ck"/></svg>Pixel and lead setup</li><li><svg><use href="#ck"/></svg>Monthly performance report</li></ul>
-        <div class="pcta"><a class="btn btn-n" data-wa="Hi Vivek, I'd like to discuss the Starter plan (₹2,499/month)." href="#"><svg class="wa"><use href="#wa"/></svg>Talk on WhatsApp</a><a class="btn btn-l" href="tel:+919167846155"><svg><use href="#ph"/></svg>Call now</a></div>
+        <ul><li><svg><use href="#ck"/></svg>1 campaign, leads or traffic</li><li><svg><use href="#ck"/></svg>Carousel ad creatives</li><li><svg><use href="#ck"/></svg>Lead setup: WhatsApp, calls or form</li><li><svg><use href="#ck"/></svg>Monthly performance report</li><li><svg><use href="#ck"/></svg>No page yet? Setup for +₹399</li></ul>
+        <p class="buyline">Month to month. Start online in 5 minutes.</p>
+        <div class="pcta"><a class="btn btn-o" href="start.html">Buy now</a><a class="btn btn-l" data-wa="Hi Vivek, I have a question about the Starter plan (₹2,499/month)." href="#"><svg style="color:#1FB85A"><use href="#wa"/></svg>Ask</a></div>
       </div>
       <div class="plan pop">
         <span class="tag">Most chosen</span>
@@ -498,6 +501,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .faq details[open] summary i{background:var(--orange);transform:rotate(180deg)}
 .faq details[open] summary i::before,.faq details[open] summary i::after{background:#fff}
 .faq details[open] summary i::after{transform:translate(-50%,-50%)}
+.faq .a a{color:var(--orange)}
 .faq .a{padding:0 0 18px;color:var(--ink-2);font-size:15.5px;max-width:64ch}
 .faq .side .btn{margin-top:22px}
 @media (max-width:860px){.faq{grid-template-columns:1fr;gap:24px}}
@@ -506,13 +510,14 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   <div class="wrap faq">
     <div class="side"><h2>Questions, answered</h2><p class="lead" style="margin-top:14px">Something else on your mind? Message me and I'll reply personally.</p><a class="btn btn-n" data-wa="Hi Vivek, I have a question about Meta ads." href="#"><svg class="wa"><use href="#wa"/></svg>Ask on WhatsApp</a></div>
     <div class="faq-list">
-      <details><summary>Can I buy a plan directly from the website?<i></i></summary><div class="a">Every engagement starts with a free consultation on WhatsApp or a call. We look at your business and goals first, then agree on the right plan and term.</div></details>
+      <details><summary>Can I buy a plan directly from the website?<i></i></summary><div class="a">Yes, the Starter plan. Tap Buy now, fill in your business details, pay online and your campaign is set up within 48 hours. Growth and Scale start with a free consultation on WhatsApp or a call.</div></details>
       <details><summary>Does the monthly fee include my ad budget?<i></i></summary><div class="a">No. The fee covers strategy, creatives and management. Your ad budget is paid by you directly to Meta from your own ad account, so you always see exactly where it goes.</div></details>
       <details><summary>What is the minimum ad budget?<i></i></summary><div class="a">I recommend at least ₹300 a day, around ₹9,000 a month. Below that, Meta's delivery system doesn't get enough data to find the right people.</div></details>
       <details><summary>Where will my leads come in?<i></i></summary><div class="a">Wherever suits your business: instant forms, WhatsApp, Messenger, phone calls or your website. Form leads can be sent to your email or a Google Sheet.</div></details>
       <details><summary>Do I need a website?<i></i></summary><div class="a">Not for lead campaigns, which work without one. For sales or bookings a good landing page helps, and I can build one for you as an add-on.</div></details>
+      <details><summary>What if Meta does not allow my ad?<i></i></summary><div class="a">If Meta does not approve ads for your business category for reasons outside my control, your service fee is refunded in full. Your ad budget stays in your own Meta ad account. See the <a href="refund.html">refund policy</a>.</div></details>
       <details><summary>Do you guarantee results?<i></i></summary><div class="a">No honest marketer can guarantee a number of leads, because results also depend on your offer, pricing and market. I guarantee full transparency, weekly reporting and fast changes when something isn't working.</div></details>
-      <details><summary>How long is the engagement?<i></i></summary><div class="a">Every plan has a three-month minimum, because Meta campaigns need time to learn and settle. You can also choose six or twelve months. The price stays per month, and we review results together every month.</div></details>
+      <details><summary>How long is the engagement?<i></i></summary><div class="a">Starter is month to month. Growth and Scale have a three-month minimum, because larger campaigns need time to learn and settle, and you can also choose six or twelve months. The price is always per month.</div></details>
       <details><summary>Do you work with businesses outside Mumbai?<i></i></summary><div class="a">Yes. Everything is handled online, so I work with businesses anywhere in India.</div></details>
     </div>
   </div>
@@ -600,7 +605,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
       <div style="max-width:320px"><a class="logo" href="index.html"><img src="assets/img/logo.png" alt="Ads by Vivek" width="81" height="54"></a><p style="margin-top:16px">Meta ads management, AI video ads and landing pages for growing businesses.</p></div>
       <div class="f-cols">
         <div><b>Explore</b><a href="#services">Services</a><a href="work.html">Work</a><a href="#results">Results</a><a href="#pricing">Pricing</a></div>
-        <div><b>Legal</b><a href="privacy.html">Privacy policy</a></div>
+        <div><b>Legal</b><a href="terms.html">Terms and conditions</a><a href="refund.html">Refund policy</a><a href="privacy.html">Privacy policy</a><a href="contact.html">Contact</a></div>
         <div><b>Contact</b><a data-wa href="#">WhatsApp: +91 91678 46155</a><a href="tel:+919167846155">Call: +91 91678 46155</a><span>Mumbai, India</span></div>
       </div>
     </div>

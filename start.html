@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start your Meta ads | Ads by Vivek</title>
+<meta name="claude:search" content="Onboarding and checkout page for the Ads by Vivek Starter plan: a light form in numbered glass cards collecting business, ad and Facebook page details, with an order summary that adds a page setup option and leads to secure Razorpay payment.">
+<meta name="description" content="Start the Ads by Vivek Starter plan online: share your business details and pay securely.">
+<meta name="theme-color" content="#F6F7FB">
+<link rel="icon" type="image/png" href="assets/img/icon.png">
+<link rel="preload" href="assets/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<!-- Meta Pixel: paste your Pixel ID in place of YOUR_PIXEL_ID and remove the comment markers to switch it on.
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','YOUR_PIXEL_ID');fbq('track','PageView');</script>
+-->
+<style>
+.ph{padding:128px 0 34px}
+.ph h1{font-size:clamp(30px,4vw,52px);letter-spacing:-.035em;max-width:20ch}
+.ph .lead{margin-top:14px}
+.hi{opacity:0;animation:fUp .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d)}
+@keyframes fUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hi{opacity:1}}
+@media (max-width:560px){.ph{padding:100px 0 26px}}
+.doc{padding:20px 0 80px}
+.doc .wrap{max-width:780px}
+.doc h2{font-size:20px;margin:30px 0 10px;max-width:none}
+.doc p,.doc li{color:var(--ink-2);font-size:16px}
+.doc ul{padding-left:20px;display:grid;gap:6px;margin-top:6px}
+.doc a{color:var(--orange)}
+.on{padding:10px 0 80px}
+.on .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:24px;align-items:start}
+.fcard{border-radius:26px;padding:28px}
+.fs{border:none;padding:0;margin:0 0 26px}
+.fs legend{font-family:var(--head);font-weight:600;font-size:17px;letter-spacing:-.02em;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.fs legend i{font-style:normal;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:13px;color:#fff;background:linear-gradient(145deg,#FF8A4C,#FF4D00)}
+.fs:nth-of-type(even) legend i{background:linear-gradient(145deg,#3CD6C9,#12B3A8)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f{display:grid;gap:6px;margin-bottom:12px}
+.f label{font-size:13.5px;font-weight:700}
+.f label small{font-weight:500;color:var(--muted)}
+.f input,.f select,.f textarea{border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.85);padding:12px 14px;font:inherit;font-size:16px;color:var(--ink);width:100%;transition:border-color .15s,box-shadow .15s}
+.f input,.f select{height:48px;padding-top:0;padding-bottom:0}
+.f textarea{min-height:96px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,77,0,.14);background:#fff}
+.f input:user-invalid,.f select:user-invalid,.f textarea:user-invalid{border-color:#D93025}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}
+.chips2 label{position:relative;cursor:pointer}
+.chips2 input{position:absolute;opacity:0;pointer-events:none}
+.chips2 span{display:inline-flex;align-items:center;height:42px;padding:0 15px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.85);font-size:14.5px;font-weight:700;transition:all .15s}
+.chips2 input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chips2 input:focus-visible+span{outline:2.5px solid var(--orange);outline-offset:2px}
+.tick{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.85);cursor:pointer;margin-bottom:10px;font-size:14.5px;line-height:1.45}
+.tick input{width:20px;height:20px;margin-top:2px;accent-color:var(--orange);flex:none}
+.tick b{display:block}
+.tick.setup{border-color:#A8E6DE;background:var(--mint)}
+.sum{position:sticky;top:96px;border-radius:26px;padding:26px}
+.sum h2{font-size:20px;margin-bottom:16px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.row.tot{border-bottom:none;font-size:18px;font-weight:800;padding-top:14px}
+.row.tot b{font-family:var(--head);font-size:26px;color:var(--orange)}
+.sum ul{list-style:none;display:grid;gap:8px;margin:14px 0 18px;font-size:14px;color:var(--ink-2)}
+.sum li{display:flex;gap:8px}
+.sum li svg{width:16px;height:16px;color:var(--teal);flex:none;margin-top:3px}
+.paybtn{width:100%;height:56px;font-size:16.5px}
+.paybtn[disabled]{opacity:.6;cursor:wait}
+.secure{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12.5px;color:var(--muted);margin-top:10px}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+.err{display:none;margin-top:12px;font-size:14px;border-radius:12px;padding:12px 14px;background:#FFF1EA;border:1px solid #FFC9B0}
+.err a{color:var(--orange);font-weight:700}
+@media (max-width:900px){.on .wrap{grid-template-columns:1fr}.sum{position:static;order:-1}}
+@media (max-width:520px){.g2{grid-template-columns:1fr}.fcard,.sum{padding:20px}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.8a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.71.97.99-3.62-.23-.37a9.8 9.8 0 0 1-1.5-5.22c0-5.42 4.41-9.83 9.84-9.83 2.63 0 5.1 1.03 6.95 2.88a9.76 9.76 0 0 1 2.88 6.96c0 5.42-4.41 9.83-9.85 9.83zm8.38-18.2A11.77 11.77 0 0 0 12.04.13C5.5.13.18 5.45.18 11.99c0 2.09.55 4.13 1.59 5.93L.08 24.07l6.29-1.65a11.86 11.86 0 0 0 5.67 1.44c6.54 0 11.86-5.32 11.86-11.86 0-3.17-1.23-6.15-3.48-8.4z"/></symbol>
+  <symbol id="ck" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="pl" viewBox="0 0 12 12"><path fill="currentColor" d="M2.5 1.2v9.6L10.6 6z"/></symbol>
+  <symbol id="ph" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap"><div class="bar">
+    <a class="logo" href="index.html" aria-label="Ads by Vivek home"><img src="assets/img/logo.png" alt="Ads by Vivek" width="60" height="40"></a>
+    <nav aria-label="Main"><ul>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="work.html">Work</a></li>
+      <li><a href="index.html#results">Results</a></li>
+      <li><a href="index.html#pricing">Pricing</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+    </ul></nav>
+    <a class="btn btn-o" href="index.html#audit"><svg><use href="#wa"/></svg><span>Free ad audit</span></a>
+  </div></div>
+</header>
+
+<main>
+  <section class="ph mesh"><div class="wrap"><h1 class="hi" style="--d:.05s">Start your Meta ads</h1><p class="lead hi" style="--d:.2s">Starter plan, ₹2,499 for one month. Tell me about your business, pay securely, and your campaign is set up within 48 hours of getting access.</p></div></section>
+  <section class="on mesh alt"><div class="wrap">
+    <form class="fcard card" id="onb" name="onboarding" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="onboarding">
+      <input type="hidden" name="total" id="totalField" value="2499">
+      <p hidden><label>Leave empty <input name="bot-field"></label></p>
+
+      <fieldset class="fs"><legend><i>1</i>About you</legend>
+        <div class="g2">
+          <div class="f"><label for="o-name">Your name</label><input id="o-name" name="name" required autocomplete="name"></div>
+          <div class="f"><label for="o-wa">WhatsApp number</label><input id="o-wa" name="whatsapp" type="tel" inputmode="tel" required pattern="[0-9+ ]{10,15}" placeholder="10-digit number" autocomplete="tel"></div>
+        </div>
+        <div class="f"><label for="o-email">Email <small>(for your payment receipt)</small></label><input id="o-email" name="email" type="email" required autocomplete="email"></div>
+      </fieldset>
+
+      <fieldset class="fs"><legend><i>2</i>Your business</legend>
+        <div class="g2">
+          <div class="f"><label for="o-brand">Brand or business name</label><input id="o-brand" name="brand" required></div>
+          <div class="f"><label for="o-cat">Category</label><input id="o-cat" name="category" required placeholder="e.g. Dental clinic, Packers and movers" list="cats"></div>
+        </div>
+        <datalist id="cats"><option>Packers and movers</option><option>Real estate</option><option>Clinic or doctor</option><option>Salon or spa</option><option>Coaching or classes</option><option>Restaurant or cafe</option><option>Retail shop</option><option>Jewellery</option><option>Solar</option><option>Online store</option></datalist>
+        <div class="g2">
+          <div class="f"><label for="o-city">City and area to target</label><input id="o-city" name="target_area" required placeholder="e.g. Kandivali, Borivali, 10 km"></div>
+          <div class="f"><label for="o-web">Website <small>(if any)</small></label><input id="o-web" name="website" type="url" placeholder="https://"></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="fs"><legend><i>3</i>Your ad</legend>
+        <div class="f"><label for="o-what">What do you want to promote?</label><textarea id="o-what" name="promote" required placeholder="Your main service or product, price range and any offer. e.g. 2BHK shifting from ₹6,999, free packing material this month"></textarea></div>
+        <div class="f"><label>How should customers contact you?</label>
+          <div class="chips2" role="radiogroup">
+            <label><input type="radio" name="lead_type" value="WhatsApp messages" checked><span>WhatsApp messages</span></label>
+            <label><input type="radio" name="lead_type" value="Phone calls"><span>Phone calls</span></label>
+            <label><input type="radio" name="lead_type" value="Lead form"><span>Lead form</span></label>
+            <label><input type="radio" name="lead_type" value="Website visits"><span>Website visits</span></label>
+          </div>
+        </div>
+        <div class="f"><label for="o-car">What should the carousel show? <small>(3 to 5 points, one per line)</small></label><textarea id="o-car" name="carousel_points" placeholder="e.g.&#10;Trusted since 2010&#10;Free site visit&#10;Insured transport&#10;Call or WhatsApp for a quote"></textarea></div>
+        <div class="f"><label for="o-photos">Photos for the ad <small>(Google Drive or Instagram link, optional)</small></label><input id="o-photos" name="photos_link" type="url" placeholder="https://drive.google.com/..."></div>
+        <div class="f"><label for="o-bud">Daily ad budget you will add on Meta</label>
+          <select id="o-bud" name="daily_budget" required><option value="₹300 a day">₹300 a day (about ₹9,000 a month)</option><option value="₹500 a day">₹500 a day (about ₹15,000 a month)</option><option value="₹1,000 a day">₹1,000 a day (about ₹30,000 a month)</option><option value="More than ₹1,000 a day">More than ₹1,000 a day</option></select></div>
+      </fieldset>
+
+      <fieldset class="fs"><legend><i>4</i>Facebook and Instagram</legend>
+        <div class="g2" id="pages">
+          <div class="f"><label for="o-fb">Facebook Page link</label><input id="o-fb" name="facebook_page" placeholder="facebook.com/yourpage"></div>
+          <div class="f"><label for="o-ig">Instagram handle</label><input id="o-ig" name="instagram" placeholder="@yourbusiness"></div>
+        </div>
+        <label class="tick setup"><input type="checkbox" name="account_setup" id="setup" value="Yes, add setup (+₹399)"><span><b>I don't have a Facebook Page, Instagram business account or Business portfolio</b>Set them up for me and make me the owner, plus ₹399. You only need a personal Facebook ID.</span></label>
+      </fieldset>
+
+      <fieldset class="fs" style="margin-bottom:0"><legend><i>5</i>Confirm</legend>
+        <label class="tick"><input type="checkbox" name="budget_ack" required value="Agreed"><span>I understand the ad budget is <b style="display:inline">separate</b> and I will pay it to Meta from my own ad account.</span></label>
+        <label class="tick"><input type="checkbox" name="terms_ack" required value="Agreed"><span>I agree to the <a href="terms.html" target="_blank" style="color:var(--orange)">terms</a> and <a href="refund.html" target="_blank" style="color:var(--orange)">refund policy</a>.</span></label>
+      </fieldset>
+    </form>
+
+    <aside class="sum glass" aria-live="polite">
+      <h2>Your order</h2>
+      <div class="row"><span>Starter plan, 1 month</span><b>₹2,499</b></div>
+      <div class="row" id="setupRow" hidden><span>Page and account setup</span><b>₹399</b></div>
+      <div class="row tot"><span>Total today</span><b id="tot">₹2,499</b></div>
+      <ul>
+        <li><svg><use href="#ck"/></svg>1 campaign with carousel ads</li>
+        <li><svg><use href="#ck"/></svg>Leads to your WhatsApp, calls or form</li>
+        <li><svg><use href="#ck"/></svg>Live within 48 hours of access</li>
+        <li><svg><use href="#ck"/></svg>Full fee refund if Meta does not allow your category</li>
+      </ul>
+      <button class="btn btn-o paybtn" type="submit" form="onb" id="payBtn">Continue to secure payment</button>
+      <div class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Payments by Razorpay: UPI, cards, net banking</div>
+      <div class="err" id="err"></div>
+      <p class="note">Ad budget is not included. Questions first? <a data-wa="Hi Vivek, I have a question before buying the Starter plan." href="#" style="color:var(--orange);font-weight:700">Ask on WhatsApp</a></p>
+    </aside>
+  </div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div style="max-width:320px"><a class="logo" href="index.html"><img src="assets/img/logo.png" alt="Ads by Vivek" width="81" height="54"></a><p style="margin-top:16px">Meta ads management, AI video ads and landing pages for growing businesses.</p></div>
+      <div class="f-cols">
+        <div><b>Explore</b><a href="index.html#services">Services</a><a href="work.html">Work</a><a href="index.html#results">Results</a><a href="index.html#pricing">Pricing</a></div>
+        <div><b>Legal</b><a href="terms.html">Terms and conditions</a><a href="refund.html">Refund policy</a><a href="privacy.html">Privacy policy</a><a href="contact.html">Contact</a></div>
+        <div><b>Contact</b><a data-wa href="#">WhatsApp: +91 91678 46155</a><a href="tel:+919167846155">Call: +91 91678 46155</a><span>Mumbai, India</span></div>
+      </div>
+    </div>
+    <div class="f-bot"><span>© <span id="yr">2026</span> Ads by Vivek</span><span>Facebook, Instagram and Meta are trademarks of Meta Platforms, Inc. Ads by Vivek is an independent service, not affiliated with Meta.</span></div>
+  </div>
+</footer>
+
+<a class="fab" data-wa="Hi Vivek, I'd like to discuss Meta ads for my business." href="#" aria-label="Message on WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Media viewer">
+  <button class="lb-x" id="lbx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="lb-in"><video id="lbv" controls playsinline></video><img id="lbi" class="lbimg" alt="" hidden><div class="lb-cap" id="lbcap"></div></div>
+</div>
+
+<script src="assets/site.js"></script>
+<script>
+{
+const PAY = {base:"https://rzp.io/rzp/adsbyvivek-starter", setup:"https://rzp.io/rzp/adsbyvivek-starter-setup"};
+const f = document.getElementById("onb"), setup = document.getElementById("setup"), btn = document.getElementById("payBtn"), err = document.getElementById("err");
+const upd = () => { const on = setup.checked; document.getElementById("setupRow").hidden = !on; document.getElementById("tot").textContent = on ? "₹2,898" : "₹2,499"; document.getElementById("totalField").value = on ? "2898" : "2499"; };
+setup.addEventListener("change", upd); upd();
+try { const saved = JSON.parse(sessionStorage.getItem("onb")||"{}"); Object.entries(saved).forEach(([k,v])=>{ const el=f.elements[k]; if(!el) return; if(el.type==="checkbox") el.checked=!!v; else if(el instanceof RadioNodeList){ [...el].forEach(r=>r.checked=r.value===v); } else el.value=v; }); upd(); } catch(e){}
+f.addEventListener("input", ()=>{ try{ const o={}; new FormData(f).forEach((v,k)=>{ if(k!=="bot-field") o[k]=v; }); sessionStorage.setItem("onb", JSON.stringify(o)); }catch(e){} });
+f.addEventListener("submit", async e=>{
+  e.preventDefault(); err.style.display="none";
+  if (!f.reportValidity()) { const bad = f.querySelector(":invalid"); bad && bad.scrollIntoView({behavior:"smooth", block:"center"}); return; }
+  const fd = new FormData(f), payUrl = setup.checked ? PAY.setup : PAY.base;
+  btn.disabled = true; btn.textContent = "Saving your details...";
+  try {
+    const r = await fetch("/", {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:new URLSearchParams(fd).toString()});
+    if (!r.ok) throw new Error(r.status);
+    try{ sessionStorage.setItem("paid_plan", setup.checked ? "setup" : "base"); }catch(e){}
+    location.href = payUrl;
+  } catch(x) {
+    btn.disabled = false; btn.textContent = "Continue to secure payment";
+    const lines = []; fd.forEach((v,k)=>{ if(!["form-name","bot-field","budget_ack","terms_ack"].includes(k) && v) lines.push(k.replace(/_/g," ")+": "+v); });
+    const wa = "https://wa.me/919167846155?text="+encodeURIComponent("Hi Vivek, my Starter plan details:\n"+lines.join("\n"));
+    err.innerHTML = 'Your details could not be saved automatically. <a target="_blank" rel="noopener">Send them on WhatsApp</a>, then <a>continue to payment</a>.';
+    const a = err.querySelectorAll("a"); a[0].href = wa; a[1].href = payUrl; err.style.display = "block";
+  }
+});
+}
+</script>
+
+</body>
+</html>
