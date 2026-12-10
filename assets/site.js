@@ -3,7 +3,9 @@ const WA = "919167846155";
 document.querySelectorAll("[data-wa]").forEach(a=>{
   a.href = "https://wa.me/"+WA+"?text="+encodeURIComponent(a.dataset.wa || "Hi Vivek, I'd like to discuss Meta ads for my business.");
   a.target = "_blank"; a.rel = "noopener";
+  a.addEventListener("click", ()=>{ window.fbq && fbq("track","Contact",{content_name:"WhatsApp"}); });
 });
+document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.addEventListener("click", ()=>{ window.fbq && fbq("track","Contact",{content_name:"Call"}); }));
 const yr = document.getElementById("yr"); if (yr) yr.textContent = new Date().getFullYear();
 
 const nav = document.querySelector(".nav"), fab = document.querySelector(".fab");
