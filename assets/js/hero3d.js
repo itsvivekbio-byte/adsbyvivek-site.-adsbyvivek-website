@@ -70,7 +70,7 @@ function init(){
   let cur = 0;
   function loadSlide(i, first){
     const sl = SLIDES[i], next = first ? vA : (front===vA ? vB : vA);
-    next.src = `assets/v/${sl.id}.mp4`;
+    next.src = `assets/v/s/${sl.id}.mp4`;
     const swap = () => { vtex.image = next; vtex.needsUpdate = true; scrMat.map = vtex; scrMat.needsUpdate = true; if(front!==next){ front.pause(); } front = next; };
     next.addEventListener("playing", swap, {once:true});
     next.play().catch(()=>{});

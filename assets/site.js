@@ -45,7 +45,7 @@ window.renderAd = (a, i) => {
   if (hoverOK){
     let v;
     c.addEventListener("mouseenter", ()=>{
-      if(!v){ v=document.createElement("video"); v.src=`assets/v/${a.id}.mp4`; v.muted=true; v.loop=true; v.playsInline=true; c.querySelector(".fr").insertBefore(v, c.querySelector(".dur")); }
+      if(!v){ v=document.createElement("video"); v.src=`assets/v/s/${a.id}.mp4`; v.preload="none"; v.muted=true; v.loop=true; v.playsInline=true; c.querySelector(".fr").insertBefore(v, c.querySelector(".dur")); }
       v.play().then(()=>c.classList.add("playing")).catch(()=>{});
     });
     c.addEventListener("mouseleave", ()=>{ if(v){ v.pause(); c.classList.remove("playing"); } });
