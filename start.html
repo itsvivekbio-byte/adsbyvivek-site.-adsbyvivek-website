@@ -120,7 +120,7 @@
           <div class="f"><label for="o-name">Your name</label><input id="o-name" name="name" required autocomplete="name"></div>
           <div class="f"><label for="o-wa">WhatsApp number</label><input id="o-wa" name="whatsapp" type="tel" inputmode="tel" required pattern="[0-9+ ]{10,15}" placeholder="10-digit number" autocomplete="tel"></div>
         </div>
-        <div class="f"><label for="o-email">Email <small>(for your payment receipt)</small></label><input id="o-email" name="email" type="email" required autocomplete="email"></div>
+        <div class="f"><label for="o-email">Email <small>(optional, for your receipt)</small></label><input id="o-email" name="email" type="email" autocomplete="email" placeholder="optional"></div>
       </fieldset>
 
       <fieldset class="fs"><legend><i>2</i>Your business</legend>
@@ -130,13 +130,13 @@
         </div>
         <datalist id="cats"><option>Packers and movers</option><option>Real estate</option><option>Clinic or doctor</option><option>Salon or spa</option><option>Coaching or classes</option><option>Restaurant or cafe</option><option>Retail shop</option><option>Jewellery</option><option>Solar</option><option>Online store</option></datalist>
         <div class="g2">
-          <div class="f"><label for="o-city">City and area to target</label><input id="o-city" name="target_area" required placeholder="e.g. Kandivali, Borivali, 10 km"></div>
+          <div class="f"><label for="o-city">City and area to target</label><input id="o-city" name="target_area" placeholder="e.g. Kandivali, Borivali, 10 km"></div>
           <div class="f"><label for="o-web">Website <small>(if any)</small></label><input id="o-web" name="website" type="url" placeholder="https://"></div>
         </div>
       </fieldset>
 
       <fieldset class="fs"><legend><i>3</i>Your ad</legend>
-        <div class="f"><label for="o-what">What do you want to promote?</label><textarea id="o-what" name="promote" required placeholder="Your main service or product, price range and any offer. e.g. 2BHK shifting from ₹6,999, free packing material this month"></textarea></div>
+        <div class="f"><label for="o-what">What do you want to promote?</label><textarea id="o-what" name="promote" placeholder="Your main service or product, price range and any offer. e.g. 2BHK shifting from ₹6,999, free packing material this month"></textarea></div>
         <div class="f"><label>How should customers contact you?</label>
           <div class="chips2" role="radiogroup">
             <label><input type="radio" name="lead_type" value="WhatsApp messages" checked><span>WhatsApp messages</span></label>
@@ -146,9 +146,9 @@
           </div>
         </div>
         <div class="f"><label for="o-car">What should the carousel show? <small>(3 to 5 points, one per line)</small></label><textarea id="o-car" name="carousel_points" placeholder="e.g.&#10;Trusted since 2010&#10;Free site visit&#10;Insured transport&#10;Call or WhatsApp for a quote"></textarea></div>
-        <div class="f"><label for="o-photos">Photos for the ad <small>(Google Drive or Instagram link, optional)</small></label><input id="o-photos" name="photos_link" type="url" placeholder="https://drive.google.com/..."></div>
+        <div class="f"><label for="o-photos">Photos for the ad <small>(optional, you can also send them on WhatsApp after payment)</small></label><input id="o-photos" name="photos_link" type="text" placeholder="Drive or Instagram link, or leave blank"></div>
         <div class="f"><label for="o-bud">Daily ad budget you will add on Meta</label>
-          <select id="o-bud" name="daily_budget" required><option value="₹300 a day">₹300 a day (about ₹9,000 a month)</option><option value="₹500 a day">₹500 a day (about ₹15,000 a month)</option><option value="₹1,000 a day">₹1,000 a day (about ₹30,000 a month)</option><option value="More than ₹1,000 a day">More than ₹1,000 a day</option></select></div>
+          <select id="o-bud" name="daily_budget" required><option value="₹100 a day">₹100 a day (about ₹3,000 a month)</option><option value="₹200 a day">₹200 a day (about ₹6,000 a month)</option><option value="₹300 a day" selected>₹300 a day (about ₹9,000 a month)</option><option value="₹500 a day">₹500 a day (about ₹15,000 a month)</option><option value="₹1,000 a day">₹1,000 a day (about ₹30,000 a month)</option><option value="More than ₹1,000 a day">More than ₹1,000 a day</option></select></div>
       </fieldset>
 
       <fieldset class="fs"><legend><i>4</i>Facebook and Instagram</legend>
