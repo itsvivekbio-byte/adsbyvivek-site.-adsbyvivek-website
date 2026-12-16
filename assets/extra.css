@@ -1,0 +1,43 @@
+
+.footnav .legal{display:flex;gap:18px}.footnav .legal a{font-weight:650;font-size:.96rem;color:var(--muted)}
+.footnav .legal a:hover{color:var(--ink)}
+.priceCard .btn.second{margin-top:10px}
+.policy p+p{margin-top:12px}.policy a.btn{margin-top:22px}
+.thanks h2{font-size:1.4rem}
+/* proof */
+.proofGrid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,3vw,48px);margin-top:44px;align-items:start}
+.proofClient .client{display:flex;gap:14px;align-items:center}.proofClient .client img{width:56px;height:56px;border-radius:14px;border:1px solid var(--rule);object-fit:contain;background:#fff}
+.proofClient .client strong{display:block;font-size:1.1rem}.proofClient .client span{color:var(--muted);font-size:.95rem}
+.proofClient ul{list-style:none;padding:0;margin:24px 0}.proofClient li{display:flex;gap:10px;line-height:1.5}.proofClient li+li{margin-top:10px}
+.proofClient li svg{flex:none;width:17px;height:17px;color:var(--accent);margin-top:4px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}.shots a{display:block;border:1px solid var(--rule);border-radius:16px;overflow:hidden;aspect-ratio:4/3;transition:transform .25s}
+.shots a:hover{transform:translateY(-3px)}.shots img{width:100%;height:100%;object-fit:cover;object-position:left top}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}.stats div{border:1px solid var(--rule);border-radius:22px;padding:clamp(20px,2.2vw,30px)}
+.stats .hot{grid-column:1/-1;background:var(--ink);color:#fff;border-color:var(--ink)}
+.stats b{display:block;font-family:var(--display);font-size:clamp(1.8rem,3vw,2.7rem);letter-spacing:-.04em;line-height:1.1}
+.stats .hot b{color:var(--accent);font-size:clamp(2.4rem,4.4vw,3.8rem)}
+.stats span{display:block;margin-top:8px;color:var(--muted);font-size:.95rem}.stats .hot span{color:#c5cad7}
+.trusted{display:flex;flex-wrap:wrap;align-items:center;gap:18px 30px;margin-top:46px;padding-top:28px;border-top:1px solid var(--rule)}
+.trusted span{font-size:.79rem;letter-spacing:.115em;text-transform:uppercase;font-weight:800}
+.trusted img{height:44px;width:auto;object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter .2s,opacity .2s}.trusted img:hover{filter:none;opacity:1}
+.trusted em{font-style:normal;color:var(--muted);font-size:.92rem}
+/* start page */
+.startHead{max-width:760px}.startHead p:not(.eyebrow){margin-top:18px;color:var(--muted);font-size:1.075rem}
+.startGrid{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;margin-top:40px;align-items:start}
+.startPage fieldset{border:0;padding:0;margin:0 0 26px}.startPage legend{display:flex;gap:10px;align-items:center;font-weight:800;font-size:1.1rem;letter-spacing:-.02em}
+.startPage legend i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:.85rem}
+.startPage .fields{margin:16px 0}
+.tick{display:flex;gap:12px;align-items:flex-start;margin-top:14px;font-size:.95rem;line-height:1.5;cursor:pointer}
+.tick input{flex:none;appearance:none;width:20px;height:20px;border:1.6px solid #b9bec7;border-radius:5px;margin:2px 0 0;background:#fff;cursor:pointer}
+.tick input:checked{background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10l4 4 8-8' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;border-color:var(--accent)}
+.tick a{text-decoration:underline}
+.orderBox{position:sticky;top:calc(var(--bar) + 16px);border-radius:28px;background:var(--ink);color:#fff;padding:clamp(24px,2.6vw,38px)}
+.orderBox h2{font-size:1.4rem;letter-spacing:-.03em;margin-bottom:16px}
+.orderBox .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #ffffff22}
+.orderBox .tot{font-size:1.15rem;font-weight:800;border-bottom:0}.orderBox .tot b{color:var(--accent);font-family:var(--display)}
+.orderBox ul{list-style:none;padding:0;margin:14px 0 22px}.orderBox li{display:flex;gap:10px;color:#c5cad7;font-size:.95rem}.orderBox li+li{margin-top:9px}
+.orderBox li svg{flex:none;width:16px;height:16px;color:var(--accent);margin-top:4px}
+.orderBox .btn{width:100%}.orderBox .fine{color:#c5cad7}.orderBox .fine a{color:#fff;text-decoration:underline}
+.err{color:#ffb4a0;margin-top:10px;font-size:.92rem}
+@media(max-width:920px){.proofGrid,.startGrid{grid-template-columns:1fr}.orderBox{position:static}}
+@media(max-width:740px){.footnav .legal{margin-top:6px}.trusted img{height:34px}}

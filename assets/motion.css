@@ -1,0 +1,247 @@
+/* Interaction controls and header */
+:root{--ease:cubic-bezier(.2,.78,.16,1);--spring:cubic-bezier(.16,1.26,.3,1)}
+.topbar{gap:15px}
+#mainnav{gap:clamp(19px,2.2vw,36px)}
+.auditNav{color:#bd3c00}
+.headerActions{display:flex;align-items:center;gap:16px}
+.motionSwitch{display:grid;place-items:center;width:41px;height:41px;flex:none;border:1px solid var(--rule);border-radius:50%;color:var(--ink);transition:background-color .25s,color .25s}
+.motionSwitch svg{width:22px;height:22px}
+.motionSwitch:hover{background:var(--peach);color:#bd3c00}
+.moves .motionSwitch rect{transform-origin:center;animation:equalise .87s ease-in-out infinite alternate}
+.moves .motionSwitch rect:nth-child(2){animation-delay:-.32s}
+.moves .motionSwitch rect:nth-child(3){animation-delay:-.68s}
+.moves .motionSwitch rect:nth-child(4){animation-delay:-1.2s}
+@keyframes equalise{0%{transform:scaleY(.38)}100%{transform:scaleY(1.07)}}
+.reading{position:absolute;bottom:-1px;left:0;width:100%;height:3px;transform:scaleX(0);transform-origin:left;background:var(--accent)}
+.hero h1 .introLine{color:var(--ink);display:inline-block;white-space:nowrap}
+.hero h1 em{display:inline-block}
+.hero h1 em svg{bottom:-.27em}
+.hero h1 .outcome{display:inline-block}
+.scene svg.doodles{position:absolute;overflow:visible;pointer-events:none}
+.speedGlow{stroke-dasharray:3 97;stroke-dashoffset:1}
+.pulseRings{width:50%;height:80%;right:15%;top:5%;transform:rotate(-30deg);z-index:-1}
+.pulseRings i{position:absolute;inset:0;border-radius:50%;border:2px solid #ff611b;opacity:0}
+.moves .pulseRings i{animation:echo 4.6s infinite ease-out}
+.moves .pulseRings i:nth-child(2){animation-delay:-1.55s}
+.moves .pulseRings i:nth-child(3){animation-delay:-3.1s}
+@keyframes echo{0%{transform:translate(-10%,0) scale(.85);opacity:0}35%{opacity:.26}100%{transform:translate(23%,-6%) scale(1.46);opacity:0}}
+.moves .speedGlow{animation:trace 5.6s linear infinite}
+.moves .dashTrail{animation:drift 2.4s linear infinite}
+.moves .sound path{transform-box:fill-box;transform-origin:left bottom;animation:announce 2.4s ease-in-out infinite}
+.moves .sound path:nth-child(2){animation-delay:.1s}
+.moves .sound path:nth-child(3){animation-delay:.2s}
+.moves .star{transform-origin:center;transform-box:fill-box;animation:shine 4s var(--ease) infinite}
+.moves .star:last-child{animation-delay:-2s}
+@keyframes announce{0%,35%,100%{transform:none}8%{transform:scale(.65)}18%{transform:scale(1.15) translate(4px,-2px);stroke:var(--accent)}}
+@keyframes trace{from{stroke-dashoffset:3}to{stroke-dashoffset:-97}}
+@keyframes drift{to{stroke-dashoffset:-45}}
+@keyframes shine{0%,60%,100%{transform:none}75%{transform:scale(.58) rotate(45deg)}87%{transform:scale(1.17) rotate(180deg)}100%{transform:rotate(180deg)}}
+.moves .heroLabel,.moves .heroCopy>p,.moves .heroCopy .actions{animation:rise .82s var(--ease) both}
+.moves .heroCopy>p{animation-delay:.19s}
+.moves .heroCopy .actions{animation-delay:.25s}
+.moves .introLine{animation:titleEntry .93s var(--ease) backwards}
+.moves .introLine:nth-of-type(2){animation-delay:.095s}
+.moves .scene{animation:launch 1.12s var(--spring) backwards}
+.moves .levitate{animation:float 4.5s ease-in-out infinite}
+.moves .levitate img{transform:perspective(860px) rotateX(var(--xAngle,0deg)) rotateY(var(--yAngle,0deg)) rotate(-6deg);transition:transform .45s var(--ease)}
+.moves .reaction{animation:float 4.2s -1.7s ease-in-out infinite, heartBeat 3.55s ease-out infinite}
+.moves .pointer{animation:point 3.55s -1.72s ease-in-out infinite}
+@keyframes heartBeat{0%,34%,65%,100%{scale:1}40%{scale:1.19}48%{scale:.96}54%{scale:1.09}}
+@keyframes rise{from{opacity:.08;translate:0 24px}to{opacity:1;translate:0 0}}
+@keyframes titleEntry{0%{clip-path:inset(0 0 110% 0);translate:0 .55em;rotate:2deg}100%{clip-path:inset(-25% -10% -40% -10%);translate:0;rotate:0deg}}
+@keyframes launch{from{opacity:.2;scale:.7;rotate:-16deg;translate:10% 2%}to{opacity:1;scale:1;rotate:0deg;translate:0}}
+.moves .btn{position:relative;overflow:hidden;transition:translate .28s var(--ease),transform .28s var(--ease),box-shadow .25s,background-color .25s,border-color .25s}
+.moves .btn:before{content:"";position:absolute;pointer-events:none;inset:-10% auto -10% -38%;width:27%;transform:skewX(-26deg);background:linear-gradient(100deg,transparent,#fff5,transparent)}
+.moves .btn.primary:before{animation:sheen 5.6s infinite}
+.moves .btn:not(.primary):hover:before{animation:sheen .84s 1}
+@keyframes sheen{0%{left:-38%}22%,100%{left:135%}}
+.moves .hero .primary svg,.moves #nextHook svg{animation:spinSpark 4.6s var(--ease) infinite}
+@keyframes spinSpark{0%,62%{transform:none}80%{transform:rotate(180deg) scale(.8)}100%{transform:rotate(360deg)}}
+.moves .marks span svg{animation:markLift 6s var(--ease) infinite;animation-delay:calc(.45s * var(--i))}
+@keyframes markLift{0%,20%,100%{transform:none;color:inherit}10%{transform:translateY(-5px) rotate(-8deg);color:var(--accent)}}
+/* Interactive ad check and the sample ad stage */
+.audit{display:grid;grid-template-columns:47% 46%;justify-content:space-between;align-items:center}
+.auditContent>p:not(.eyebrow,.fine){font-size:1.075rem;line-height:1.7;color:var(--muted);margin:22px 0 24px;max-width:475px}
+.auditFields{display:grid;grid-template-columns:.9fr 1.1fr;gap:13px}
+.auditFields label{font-size:.93rem;font-weight:700;min-width:0}
+.auditFields select{font-size:.96rem;text-overflow:ellipsis}
+.advice{border-left:3px solid var(--accent);padding:3px 0 3px 18px;margin:25px 0 26px;line-height:1.6}
+.advice b{font-weight:800;font-size:1.06rem;letter-spacing:-.025em}
+.advice p{color:var(--muted);margin-top:5px;text-wrap:pretty}
+.auditAction .fine{max-width:470px;text-wrap:pretty}
+.studio{position:relative;isolation:isolate;overflow:hidden;border-radius:34px;background:radial-gradient(ellipse at 47% 43%,#ffb98a 0,#ffdbc4 50%,#fff2e9 85%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:45px 20px 28px;gap:32px}
+.orbits{position:absolute;inset:15% 0 18%;z-index:-1}
+.orbits i{position:absolute;inset:0 7%;border-radius:50%;border:1.6px solid #fff9;rotate:-23deg}
+.orbits i:nth-child(2){inset:9% -4%;border-style:dashed;rotate:15deg}
+.orbits i:nth-child(3){inset:17% -18%;rotate:-34deg}
+.orbits i:before,.orbits i:after{content:"";width:13px;aspect-ratio:1;position:absolute;background:var(--accent);border-radius:50%;box-shadow:inset 2px 3px 4px #fff7;top:50%;left:-6px}
+.orbits i:after{right:-6px;left:auto;background:var(--ink)}
+.demoPhone{width:clamp(230px,20vw,289px);border-radius:15% / 8%;padding:8px;background:linear-gradient(105deg,#4f5360,#14192b 18%,#141825 83%,#535363);box-shadow:0 23px 36px -16px #6034198c,0 0 0 3px #5b5a65,1px 0 0 4px #171b28;rotate:4deg}
+.demoScreen{background:#232b40;aspect-ratio:9/16.3;isolation:isolate;overflow:hidden;border-radius:13% / 7.3%;width:100%;position:relative;color:white}
+#conceptImage,.demoScreen:after{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;z-index:-2}
+.demoScreen:after{content:"";background:linear-gradient(180deg,#02092255,transparent 23%,#0c111722 34%,#0a0e19db 84%,#0e152b 100%);z-index:-1}
+.cutaway{width:27%;height:4%;border-radius:20px;background:#080a10;position:absolute;top:2.2%;left:36.5%}
+.filmName{font-size:.8rem;line-height:1.2;font-weight:700;text-align:center;position:absolute;inset:9% auto auto 50%;transform:translateX(-50%);color:white;background:#111825a8;padding:6px 12px;border-radius:25px;white-space:nowrap}
+.demoCopy{position:absolute;bottom:7%;left:9%;right:9%;perspective:600px}
+.demoCopy b{font-size:clamp(1.17rem,1.6vw,1.52rem);line-height:1.21;letter-spacing:-.04em;font-weight:800;display:block;text-wrap:pretty;text-shadow:0 2px 6px #0006}
+.hookIndex{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.84rem;margin-top:16px}
+.hookIndex:before{content:'';height:3px;width:27px;background:var(--accent)}
+.demoActions{display:flex;gap:9px;justify-content:center;align-items:center;width:100%}
+.demoActions button{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 19px;min-height:46px;border-radius:38px;background:white;font-weight:750;font-size:.95rem;letter-spacing:-.02em;transition:transform .25s var(--ease),box-shadow .25s}
+.demoActions button:hover{transform:translateY(-3px);box-shadow:0 7px 16px -8px #3a190b77}
+.demoActions svg,#videoLead svg{width:18px;height:18px}
+#copyHook svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#nextHook{background:var(--ink);color:white}
+#nextHook svg{color:#ff7c45}
+.moves .orbits i{animation:orbit 14s ease-in-out infinite alternate}
+.moves .orbits i:nth-child(2){animation-direction:alternate-reverse;animation-duration:10s}
+.moves .orbits i:nth-child(3){animation-delay:-5s}
+@keyframes orbit{from{transform:rotate(-33deg)}to{transform:rotate(30deg)}}
+.moves .demoPhone{animation:bob 6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(3px) rotate(0deg)}50%{transform:translateY(-6px) rotate(-3.8deg)}}
+.moves #conceptImage{animation:pan 12s ease-in-out infinite alternate}
+@keyframes pan{from{transform:scale(1)}to{transform:scale(1.15) translateY(2%)}}
+#services{border-top:1px solid var(--rule)}
+/* Portfolio and services */
+summary{transition:color .2s}
+summary:hover{color:#b53a00}
+.moves .services details[open] svg>*{stroke-dasharray:115;animation:sketch 1s var(--ease) both}
+@keyframes sketch{from{stroke-dashoffset:115}to{stroke-dashoffset:0}}
+.moves .services details:hover svg{animation:jolt .7s var(--ease)}
+@keyframes jolt{0%,100%{transform:none}40%{transform:rotate(-14deg) scale(1.12)}75%{transform:rotate(5deg)}}
+.moves .eyebrow:before{transition:width .35s var(--ease)}
+.moves section:hover .eyebrow:before{width:40px}
+.frame .snippet{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .32s;pointer-events:none}
+.previewing .snippet{opacity:1}
+.moves .frame{transition:transform .35s var(--ease),box-shadow .38s var(--ease)}
+.moves .ad:hover .frame{transform:perspective(850px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg)) translateY(-6px);box-shadow:0 22px 24px -17px #12162359}
+#videoLead{display:flex;align-items:center;justify-content:center;gap:9px;padding:12px 8px;min-height:53px;font-size:.95rem;font-weight:700;line-height:1.3;background:white;color:var(--ink)}
+#videoLead:hover{background:var(--peach)}
+#film{max-height:calc(91svh - 118px)}
+#player{width:min(43svh,90vw,500px);min-width:min(300px,90vw)}
+.moves #player[open]{animation:dialogEntry .38s var(--ease)}
+@keyframes dialogEntry{from{opacity:0;transform:scale(.86) translateY(40px) rotate(-2deg)}to{opacity:1;transform:none}}
+/* Plan builder and pricing */
+.planning{position:relative;isolation:isolate;overflow:hidden}
+.planOrbit{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.moves .planDash{animation:drift linear 4s infinite}
+.moves .planGlow{animation:trace 8s linear infinite}
+.moves .planSteps .active:before{animation:beacon 1.8s infinite}
+@keyframes beacon{0%{box-shadow:inset 0 0 0 3px var(--ink),0 0 0 1px #ff5108aa}80%,100%{box-shadow:inset 0 0 0 3px var(--ink),0 0 0 11px #ff510800}}
+.moves .option{animation:softEntry .48s var(--ease) both;animation-delay:calc(var(--i,0) * 39ms)}
+@keyframes softEntry{from{opacity:.35;translate:0 14px}to{opacity:1;translate:0}}
+.moves .option input:checked{animation:pop .48s var(--spring)}
+@keyframes pop{0%{scale:.5}60%{scale:1.17}100%{scale:1}}
+.moves .wizardPage{animation:rise .45s var(--ease)}
+.moves .priceCard{transition:box-shadow .38s,translate .48s var(--ease)}
+@media(hover:hover){.moves .priceCard:hover{translate:0 -8px;box-shadow:0 24px 48px -29px #11192d6b}}
+.priceCard h3{display:flex;align-items:center;justify-content:space-between}
+.planGlyph{display:grid;place-items:center;position:relative;width:46px;height:38px;perspective:220px;flex:none}
+.planGlyph i{width:69%;position:absolute;height:64%;transform:rotateX(55deg) rotateZ(-42deg);translate:0 calc(8px * var(--layer));border-radius:5px;background:linear-gradient(120deg,#ffaf72,#ff5e14 64%);box-shadow:-2px 3px #bf3b00;border:1px solid #ffbc88}
+.moves .planGlyph i{animation:stack 3.85s ease-in-out infinite;animation-delay:calc(var(--layer)*.14s)}
+@keyframes stack{0%,65%,100%{translate:0 calc(8px * var(--layer))}82%{translate:0 calc(12px * var(--layer) - 6px);transform:rotateX(52deg) rotateZ(-65deg)}}
+.moves .priceCard li svg{transform-origin:center;transition:rotate .4s var(--ease),scale .4s}
+.moves .priceCard li:hover svg{rotate:12deg;scale:1.4}
+.moves .consultBox :is(input,select,textarea){transition:box-shadow .3s,background .3s}
+.moves .consultBox :is(input,select,textarea):focus{box-shadow:0 0 0 6px var(--peach)}
+.moves #attached,.moves #preview{animation:rise .5s var(--ease)}
+/* Desktop pointer with a precise native hotspot and a spring-following accent. */
+.pointerFX,.clickFX{position:fixed;pointer-events:none;inset:0;z-index:999;overflow:hidden}
+.pointerFX{opacity:0;transition:opacity .16s}
+.pointerFX.on{opacity:1}
+.pointerFX .aura,.pointerFX .comet,.cursorDisc{position:absolute;left:0;top:0;will-change:transform}
+.aura div{position:absolute;inset:-18px;border-radius:50%;border:1.5px solid #ff570994;transition:scale .25s,background .3s,opacity .3s}
+.aura div:after{content:"";position:absolute;width:6px;height:6px;background:#ff5504;border-radius:50%;right:1px;top:2px;box-shadow:0 0 0 1px #ffffffce}
+.comet{width:6px;height:6px;border-radius:100%;background:var(--accent)}
+.pointerFX.hot .aura div{scale:1.43;background:#ff57120c;border-color:#ff5307cc}
+.pointerFX.hot .aura div:after{background:white;box-shadow:0 0 0 1px #ff5403}
+.cursorDisc>span{position:absolute;inset:-38px;display:flex;align-items:center;justify-content:center;font-size:.92rem;font-weight:800;gap:5px;letter-spacing:-.02em;color:white;background:#ec4909;border:2px solid #fff9;box-shadow:0 6px 20px #12192b44;border-radius:50%;scale:0;transition:scale .28s var(--spring)}
+.cursorDisc svg{width:13px;height:13px}
+.watching .cursorDisc span{scale:1}
+.watching .aura div{opacity:0}
+.clickFX i{position:absolute;border-radius:4px;pointer-events:none;will-change:transform}
+@media (pointer:fine) and (hover:hover){
+ .moves body,.moves body :is(a,button,summary,.option,select,input[type=checkbox],input[type=radio],label,.scene),.moves body :is(a,button,summary,.option,.scene) *{cursor:url("img/brand-cursor.svg") 2 2,auto}
+ .moves.pointerActive .ad,.moves.pointerActive .ad *{cursor:none}
+ .moves.pointerActive .ad:hover .pb{opacity:0}
+ .moves body input:is([type=text],[type=tel]),.moves textarea{cursor:text}
+ .moves body dialog,.moves body dialog video{cursor:auto}
+ .moves body dialog :is(a,button),.moves body dialog :is(a,button) *{cursor:pointer}
+}
+html:not(.moves){scroll-behavior:auto}
+html:not(.moves) *,html:not(.moves) *::before,html:not(.moves) *::after{animation:none!important;transition:none!important}
+html:not(.moves) .pointerFX,html:not(.moves) .clickFX{display:none}
+html:not(.moves) .speedGlow{opacity:0}
+html:not(.moves) .motionSwitch{background:var(--sheet)}
+.moves .offscreen,.moves .offscreen *{animation-play-state:paused!important}
+@media(max-width:1120px){
+ #mainnav{gap:1.62vw}
+ .headerActions{gap:10px}
+ .topbar .btn{font-size:.89rem;padding-inline:18px}
+ .audit{grid-template-columns:49% 45%}
+ .auditFields{grid-template-columns:1fr;gap:10px}
+}
+@media(max-width:990px) and (min-width:921px){
+ .topbar{gap:10px}
+ #mainnav{gap:1.35vw}
+ #mainnav a{font-size:.87rem}
+ .topbar .btn{font-size:.85rem;padding-inline:14px}
+}
+@media(max-width:920px){
+ .headerActions{margin-left:auto}
+ .demoActions button{font-size:.88rem;padding:10px 15px}
+ .studio{padding-inline:10px}
+ .auditContent>p:not(.eyebrow,.fine){font-size:1rem}
+ .demoPhone{width:clamp(205px,26vw,235px)}
+ .studio{align-self:stretch}
+ .demoCopy b{font-size:1.09rem}
+ .auditAction .btn{font-size:.91rem}
+}
+@media(max-width:740px){
+ .headerActions{gap:9px}
+ .topbar .btn{font-size:.84rem;padding-inline:14px}
+ .motionSwitch{width:38px;height:38px}
+ .motionSwitch svg{width:20px;height:20px}
+ .audit{grid-template-columns:100%;gap:28px}
+ .auditContent>p:not(.eyebrow,.fine){margin:16px 0 22px}
+ .auditFields{grid-template-columns:1fr 1fr;gap:14px}
+ .auditFields select{font-size:1rem}
+ .advice{margin:22px 0}
+ .studio{padding:35px 10px 24px;gap:28px;border-radius:25px}
+ .demoPhone{width:clamp(209px,57vw,240px)}
+ .demoCopy b{font-size:1.17rem}
+ .demoActions button{padding:12px 16px}
+ .orbits{inset:18% 0 24%}
+ .planOrbit{opacity:.65}
+}
+@media(max-width:540px){.auditFields{grid-template-columns:1fr;gap:12px}}
+@media(max-width:409px){
+ .topbar{gap:8px}
+ .headerActions{gap:8px}
+ .topbar .btn{font-size:.805rem;padding-inline:11px;gap:6px}
+ .motionSwitch{border:0}
+ .planGlyph{width:39px}
+}
+@media(max-width:368px){
+ .headerActions{gap:5px}
+ #toggle{width:32px}
+ .topbar .btn{font-size:.79rem;padding:9px 11px}
+ .topbar .btn svg{display:none}
+ .motionSwitch{width:32px}
+ .demoActions button{padding-inline:11px;font-size:.84rem}
+ .auditAction .btn{padding-inline:16px}
+ .demoPhone{width:194px}
+ .demoCopy b{font-size:1.06rem}
+}
+
+@media(min-width:741px){
+ .auditContent{align-self:end}
+ .auditAction{align-self:start}
+ .audit .studio{grid-area:1 / 2 / 3 / 3}
+}
+@media(max-width:740px){
+ .audit .advice{margin-bottom:0}
+ .auditAction{text-align:center}
+ .auditAction .fine{margin:12px auto 0}
+ .auditAction .btn{width:min(100%,350px)}
+}

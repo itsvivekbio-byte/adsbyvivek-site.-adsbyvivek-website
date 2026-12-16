@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 174">
+<defs>
+ <linearGradient id="edge" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#a4aec3"/><stop offset=".14" stop-color="#525d7a"/><stop offset=".48" stop-color="#172032"/><stop offset=".73" stop-color="#080e1f"/><stop offset=".88" stop-color="#27334e"/><stop offset="1" stop-color="#101830"/></linearGradient>
+ <linearGradient id="top" x2=".38" y2="1"><stop stop-color="#56607b"/><stop offset=".12" stop-color="#39435b"/><stop offset=".45" stop-color="#252e43"/><stop offset=".9" stop-color="#161e33"/><stop offset="1" stop-color="#25304b"/></linearGradient>
+ <linearGradient id="rim" x2=".32" y2="1"><stop stop-color="#b2bcd0"/><stop offset=".1" stop-color="#576078"/><stop offset=".4" stop-color="#313b53"/><stop offset="1" stop-color="#0e1222"/></linearGradient>
+ <linearGradient id="heart" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#fff"/><stop offset=".6" stop-color="#f7f8fd"/><stop offset="1" stop-color="#dddfee"/></linearGradient>
+ <filter id="shade" x="-.4" y="-.4" width="1.9" height="2"><feGaussianBlur stdDeviation="5"/></filter>
+ <filter id="light"><feGaussianBlur stdDeviation="1.8"/></filter>
+ <path id="shape" d="M43 13Q21 14 17 36Q12 69 15 99Q18 123 43 124L77 125L96 146Q106 154 110 141L114 125L132 125Q156 125 159 100Q164 67 158 36Q155 14 132 13Q89 10 43 13Z"/>
+ <path id="love" d="M86 99C80 97 48 75 48 55C48 35 71 29 85 47C100 29 122 34 122 55C122 74 93 97 86 99Z"/>
+</defs>
+<path fill="url(#edge)" d="M41 12Q81 8 134 12Q169 15 171 45Q174 85 170 109Q166 135 141 136L123 136L118 150Q113 163 99 153L75 134L44 133Q15 130 14 101Q9 79 16 34Q21 13 41 12Z"/>
+<use href="#shape" fill="url(#top)" stroke="url(#rim)" stroke-width="2"/>
+<path d="M22 64Q19 26 38 21T113 15" fill="none" stroke="#acb8d2" opacity=".6" stroke-width="3.8" filter="url(#light)"/>
+<path d="M145 119Q160 114 159 83" fill="none" stroke="#bbc6df" opacity=".24" stroke-width="4" filter="url(#light)"/>
+<use href="#love" fill="#050818" transform="translate(4 8)" filter="url(#shade)"/>
+<use href="#love" fill="#b4bdcd" transform="translate(2 4)"/>
+<use href="#love" fill="url(#heart)" stroke="#fff" stroke-width="1.6"/>
+</svg>
