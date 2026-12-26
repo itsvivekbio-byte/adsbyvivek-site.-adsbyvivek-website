@@ -41,3 +41,11 @@
 .err{color:#ffb4a0;margin-top:10px;font-size:.92rem}
 @media(max-width:920px){.proofGrid,.startGrid{grid-template-columns:1fr}.orderBox{position:static}}
 @media(max-width:740px){.footnav .legal{margin-top:6px}.trusted img{height:34px}}
+
+/* msme badge */
+.heroCopy .msme{display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%;margin-top:20px;font-size:.88rem;line-height:1.3;white-space:nowrap}
+.msme svg{width:18px;height:18px;flex:none;color:var(--accent)}
+.msme b{font-weight:700;color:var(--ink)}
+.msme span{color:var(--muted);padding-left:8px;border-left:1px solid var(--rule)}
+@media(max-width:900px){.heroCopy .msme{margin-inline:auto}}
+@media(max-width:360px){.heroCopy .msme{font-size:.78rem}}
